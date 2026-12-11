@@ -77,16 +77,11 @@ footer p{margin:10px 0 0;line-height:1.5}
 </template>
 
 <script>
-// Placeholder images: replace each src with your own image URL or data URI.
-var palettes=[["#2b2f4a","#c9733a","#f2b66b"],["#1f3a4d","#4f8f9c","#e9c98a"],["#3a2a3f","#b5546b","#f0a36b"]];
-function ph(p){
-  var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p[0]+'"/><stop offset=".6" stop-color="'+p[1]+'"/><stop offset="1" stop-color="'+p[2]+'"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="360" cy="170" r="34" fill="#fff6dc" opacity=".9"/><path d="M0 260 L90 170 L160 230 L250 140 L330 240 L430 150 L520 235 L640 160 V360 H0Z" fill="#000" opacity=".35"/><path d="M0 310 L120 250 L240 300 L380 245 L520 300 L640 265 V360 H0Z" fill="#000" opacity=".5"/></svg>';
-  return "data:image/svg+xml;utf8,"+encodeURIComponent(s);
-}
+var images=["img1.jpg","img2.jpg","img3.jpg"];
 var host=document.getElementById("cards"), tpl=document.getElementById("tpl");
-palettes.forEach(function(p){
+images.forEach(function(p){
   var n=tpl.content.cloneNode(true);
-  n.querySelector("img").src=ph(p);
+  n.querySelector("img").src=p;
   host.appendChild(n);
 });
 </script>
