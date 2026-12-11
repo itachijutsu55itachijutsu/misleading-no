@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StreamVue</title>
+<meta name="claude:search" content="Mobile landing page for StreamVue with sponsored streaming offers. Shows stacked cards, each with a labelled sponsored image, a headline and a Visit Partner Offer button, followed by a footer. Clean white and blue look, like a streaming offer page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#f7f9fc; --surface:#ffffff; --text:#0f172a; --muted:#475569; --line:#e2e8f0;
+  --blue:#2563eb; --blue-ink:#ffffff; --note:#334155; --badge:rgba(255,255,255,.88); --badge-ink:#0f172a;
+  color-scheme:light; box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:480px;margin:0 auto;background:var(--surface);min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:600;letter-spacing:-.2px}
+.logo{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,#2563eb 0%,#3b82f6 50%,#a78bfa 100%)}
+.tag{font-size:13px;padding:5px 9px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+main{padding:24px 24px 8px}
+.card{padding-bottom:36px}
+.media{display:block;cursor:pointer;position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 8px 24px rgba(15,23,42,.18);background:#444}
+.media img{width:100%;height:100%;object-fit:cover;display:block}
+.badge{position:absolute;top:12px;left:12px;font-size:13px;font-weight:600;padding:4px 8px;border-radius:6px;background:var(--badge);color:var(--badge-ink)}
+.cap{font-size:13.5px;line-height:1.45;text-align:center;color:var(--note);margin:12px 4px 0}
+h1{font-size:28px;line-height:1.2;font-weight:700;text-align:center;margin:20px 0 16px;letter-spacing:-.4px}
+.lead{font-size:17px;line-height:1.5;text-align:center;margin:0 0 28px;color:var(--text)}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;border:0;border-radius:8px;background:var(--blue);color:var(--blue-ink);font:600 16px/1 inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.cta:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.fine{font-size:13px;line-height:1.45;text-align:center;color:var(--note);margin:12px 8px 24px}
+.partner{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:var(--surface)}
+.partner h2{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:14.5px;font-weight:500}
+.info{width:17px;height:17px;border:1.5px solid #1d4ed8;border-radius:50%;color:#1d4ed8;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none}
+.partner ul{margin:0;padding-left:44px;font-size:13px;color:var(--muted);line-height:1.6}
+footer{margin:8px 24px 0;padding:22px 0 28px;border-top:1px solid var(--line);text-align:center;font-size:13px;color:var(--muted)}
+footer nav a{color:inherit;text-decoration:none}
+footer nav span{margin:0 6px}
+footer p{margin:10px 0 0;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand"><span class="logo"></span>StreamVue</div>
+    <span class="tag">Trending Entertainment</span>
+  </header>
+
+  <main id="cards"></main>
+
+  <footer>
+    <nav><a href="#">About Us</a><span>•</span><a href="#">Contact</a><span>•</span><a href="#">Privacy Policy</a><span>•</span><a href="#">Terms of Use</a></nav>
+    <p>© 2026 StreamVue. All rights reserved.<br>Third-party viewing terms apply.<br>This page contains advertising links.</p>
+  </footer>
+</div>
+
+<template id="tpl">
+  <section class="card">
+    <a class="media" href="https://disintegratehesitate.com/c2c6799vp?key=b8c16589351694939ecbf11cdbc5b72b" aria-label="Open sponsored partner offer">
+      <img alt="Sponsored preview image">
+      <span class="badge">Sponsored</span>
+    </a>
+    <p class="cap">Sponsored image, not a video. Tapping it opens a partner offer on another website.</p>
+    <h1>Explore Streaming Offers</h1>
+    <p class="lead">Browse streaming options from our advertising partner. You will leave this page when you continue.</p>
+    <a class="cta" href="https://disintegratehesitate.com/c2c6799vp?key=b8c16589351694939ecbf11cdbc5b72b">Continue to Streaming<span aria-hidden="true">&rarr;</span></a>
+    <p class="fine">You’ll continue to a third-party streaming offer. Available services and content may vary by location and device.</p>
+    <div class="partner">
+      <h2><span class="info">i</span>Sponsored Streaming Partner</h2>
+      <ul>
+        <li>Opens a third-party website when you tap</li>
+        <li>Content and availability are set by the partner</li>
+      </ul>
+    </div>
+  </section>
+</template>
+
+<script>
+// Placeholder images: replace each src with your own image URL or data URI.
+var palettes=[["#2b2f4a","#c9733a","#f2b66b"],["#1f3a4d","#4f8f9c","#e9c98a"],["#3a2a3f","#b5546b","#f0a36b"]];
+function ph(p){
+  var s='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+p[0]+'"/><stop offset=".6" stop-color="'+p[1]+'"/><stop offset="1" stop-color="'+p[2]+'"/></linearGradient></defs><rect width="640" height="360" fill="url(#g)"/><circle cx="360" cy="170" r="34" fill="#fff6dc" opacity=".9"/><path d="M0 260 L90 170 L160 230 L250 140 L330 240 L430 150 L520 235 L640 160 V360 H0Z" fill="#000" opacity=".35"/><path d="M0 310 L120 250 L240 300 L380 245 L520 300 L640 265 V360 H0Z" fill="#000" opacity=".5"/></svg>';
+  return "data:image/svg+xml;utf8,"+encodeURIComponent(s);
+}
+var host=document.getElementById("cards"), tpl=document.getElementById("tpl");
+palettes.forEach(function(p){
+  var n=tpl.content.cloneNode(true);
+  n.querySelector("img").src=ph(p);
+  host.appendChild(n);
+});
+</script>
+</body>
+</html>
